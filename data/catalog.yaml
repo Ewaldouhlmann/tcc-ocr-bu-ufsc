@@ -11,7 +11,7 @@ obras:
   heloiza:
     titulo: "Heloíza"
     autor: "J. Mariano de Oliveira"
-    ano: "c. 1910"
+    ano: "1940"
     total_paginas: 144
     tipografia: "Séc. XX, serifada"
     pdf: "data/corpus/pdfs/heloiza.pdf"
@@ -19,7 +19,7 @@ obras:
   culto_mulher_v1:
     titulo: "Culto à Mulher (vol. 1)"
     autor: "J. Mariano de Oliveira"
-    ano: "c. 1920"
+    ano: "1934"
     total_paginas: 254
     tipografia: "Séc. XX, itálica"
     pdf: "data/corpus/pdfs/culto_mulher_v1.pdf"
@@ -35,15 +35,15 @@ obras:
   amante_militar:
     titulo: "A Amante Militar"
     autor: "Anônimo"
-    ano: "c. 1790"
+    ano: "1816"
     total_paginas: 110
-    tipografia: "Séc. XVIII, arcaica"
+    tipografia: "Séc. XIX, arcaica"
     pdf: "data/corpus/pdfs/amante_militar.pdf"
 
   feliz_independente:
     titulo: "O Feliz Independente"
-    autor: "Pe. T. de Melo"
-    ano: "c. 1779"
+    autor: "P. Theodoro de Almeida"
+    ano: "1779"
     total_paginas: 1043
     tipografia: "Séc. XVIII, arcaica"
     pdf: "data/corpus/pdfs/feliz_independente.pdf"
