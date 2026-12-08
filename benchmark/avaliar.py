@@ -120,6 +120,8 @@ def resumir(df: pd.DataFrame) -> pd.DataFrame:
         boas = d[d["cer"] < LIMIAR_FALHA]
         linha = {"modelo": modelo, "nome": nome, "categoria": categoria, "paginas": len(d),
                  "cer": d["cer"].mean(), "wer": d["wer"].mean(), "cer_mediana": d["cer"].median(),
+                 # desvio padrão amostral entre as páginas (ddof=1)
+                 "cer_dp": d["cer"].std(), "wer_dp": d["wer"].std(),
                  "falhas": int((d["cer"] >= LIMIAR_FALHA).sum()),
                  "cer_sem_falhas": boas["cer"].mean(), "wer_sem_falhas": boas["wer"].mean()}
         for dif in DIFICULDADES:
@@ -143,8 +145,10 @@ def tabela_tex(resumo: pd.DataFrame, total: int):
         if r["paginas"] < total:
             nome += r"$^{*}$"
         celulas = [_pct(r[f"cer_{d}"]) for d in DIFICULDADES]
-        linhas.append(f"{nome} & {_pct(r['cer'])} & {_pct(r['wer'])} & {_pct(r['cer_mediana'])} & "
+        linhas.append(f"{nome} & {_pct(r['cer'])} & {_pct(r['cer_dp'])} & {_pct(r['wer'])} & "
+                      f"{_pct(r['wer_dp'])} & {_pct(r['cer_mediana'])} & "
                       f"{r['falhas']} & " + " & ".join(celulas) + r" \\")
+    notas.append(r"DP: desvio padrão entre as páginas.")
     notas.append(r"Falhas: páginas com CER $\geq$ " + f"{LIMIAR_FALHA:.0%}".replace("%", r"\%")
                  + r" (laço de repetição, saída vazia ou texto ilegível).")
     if (resumo["paginas"] < total).any():
@@ -158,20 +162,22 @@ def tabela_tex(resumo: pd.DataFrame, total: int):
 \begin{table}[htb]
 \centering
 \caption{CER e WER (\%) de cada modelo sobre as """ + str(total) + r""" páginas da amostra:
-médias gerais, CER mediano, número de falhas e CER médio por classe de dificuldade.}
+médias gerais com desvio padrão, CER mediano, número de falhas e CER médio por classe de
+dificuldade.}
 \label{tab:avaliacao_resumo}
 \renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{5pt}
 {\small
-\begin{tabular}{l r r r r r r r}
+\begin{tabular}{l r r r r r r r r r}
 \hline
-& \multicolumn{2}{c}{\textbf{Média}} & \textbf{CER} & & \multicolumn{3}{c}{\textbf{CER por dificuldade}} \\
-\textbf{Modelo} & \textbf{CER} & \textbf{WER} & \textbf{mediano} & \textbf{Falhas} & \textbf{Fácil} & \textbf{Médio} & \textbf{Difícil} \\
+& \multicolumn{2}{c}{\textbf{CER}} & \multicolumn{2}{c}{\textbf{WER}} & \textbf{CER} & & \multicolumn{3}{c}{\textbf{CER por dificuldade}} \\
+\textbf{Modelo} & \textbf{Média} & \textbf{DP} & \textbf{Média} & \textbf{DP} & \textbf{mediano} & \textbf{Falhas} & \textbf{Fácil} & \textbf{Médio} & \textbf{Difícil} \\
 \hline
 """ + "\n".join(linhas) + r"""
 \hline
 \end{tabular}
 }
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor (2026).}
 """ + nota + "\n" + r"\end{table}" + "\n"
     (TABELAS / "avaliacao_resumo.tex").write_text(tex, encoding="utf-8")
 
