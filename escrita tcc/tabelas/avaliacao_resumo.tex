@@ -2,28 +2,31 @@
 \begin{table}[htb]
 \centering
 \caption{CER e WER (\%) de cada modelo sobre as 20 páginas da amostra:
-médias gerais, CER mediano, número de falhas e CER médio por classe de dificuldade.}
+médias gerais com desvio padrão, CER mediano, número de falhas e CER médio por classe de
+dificuldade.}
 \label{tab:avaliacao_resumo}
 \renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{5pt}
 {\small
-\begin{tabular}{l r r r r r r r}
+\begin{tabular}{l r r r r r r r r r}
 \hline
-& \multicolumn{2}{c}{\textbf{Média}} & \textbf{CER} & & \multicolumn{3}{c}{\textbf{CER por dificuldade}} \\
-\textbf{Modelo} & \textbf{CER} & \textbf{WER} & \textbf{mediano} & \textbf{Falhas} & \textbf{Fácil} & \textbf{Médio} & \textbf{Difícil} \\
+& \multicolumn{2}{c}{\textbf{CER}} & \multicolumn{2}{c}{\textbf{WER}} & \textbf{CER} & & \multicolumn{3}{c}{\textbf{CER por dificuldade}} \\
+\textbf{Modelo} & \textbf{Média} & \textbf{DP} & \textbf{Média} & \textbf{DP} & \textbf{mediano} & \textbf{Falhas} & \textbf{Fácil} & \textbf{Médio} & \textbf{Difícil} \\
 \hline
-Qwen2.5-VL 7B & 1,6 & 5,5 & 1,7 & 0 & 2,6 & 1,1 & 1,6 \\
-Gemma 4 E4B & 2,2 & 8,8 & 1,8 & 0 & 2,1 & 1,4 & 3,1 \\
-GLM-OCR & 5,6 & 8,3 & 0,6 & 1 & 0,2 & 13,1 & 0,9 \\
-LlamaParse (básico) & 5,9 & 13,3 & 2,6 & 0 & 11,8 & 4,9 & 2,9 \\
-DocTR & 8,7 & 28,6 & 7,3 & 0 & 10,2 & 5,9 & 10,7 \\
-ABBYY FineReader & 12,8 & 37,5 & 7,4 & 1 & 10,4 & 5,6 & 22,7 \\
-EasyOCR & 14,9 & 46,3 & 15,0 & 0 & 13,1 & 15,8 & 15,1 \\
-Tesseract & 18,2 & 46,0 & 17,3 & 0 & 17,9 & 24,3 & 11,5 \\
-PaddleOCR & 20,3 & 39,5 & 14,1 & 2 & 24,9 & 24,9 & 11,7 \\
-DeepSeek-OCR & 26,5 & 31,5 & 2,1 & 5 & 1,9 & 26,1 & 44,7 \\
+Qwen2.5-VL 7B & 1,6 & 0,9 & 5,5 & 2,4 & 1,7 & 0 & 2,6 & 1,1 & 1,6 \\
+Gemma 4 E4B & 2,2 & 1,6 & 8,8 & 6,6 & 1,8 & 0 & 2,1 & 1,4 & 3,1 \\
+GLM-OCR & 5,6 & 22,3 & 8,3 & 22,4 & 0,6 & 1 & 0,2 & 13,1 & 0,9 \\
+LlamaParse (básico) & 5,9 & 10,2 & 13,3 & 13,0 & 2,6 & 0 & 11,8 & 4,9 & 2,9 \\
+DocTR & 8,7 & 6,3 & 28,6 & 15,0 & 7,3 & 0 & 10,2 & 5,9 & 10,7 \\
+ABBYY FineReader & 12,8 & 18,2 & 37,5 & 28,4 & 7,4 & 1 & 10,4 & 5,6 & 22,7 \\
+EasyOCR & 14,9 & 5,9 & 46,3 & 12,4 & 15,0 & 0 & 13,1 & 15,8 & 15,1 \\
+Tesseract & 18,2 & 11,0 & 46,0 & 19,6 & 17,3 & 0 & 17,9 & 24,3 & 11,5 \\
+PaddleOCR & 20,3 & 18,5 & 39,5 & 18,5 & 14,1 & 2 & 24,9 & 24,9 & 11,7 \\
+DeepSeek-OCR & 26,5 & 43,5 & 31,5 & 40,9 & 2,1 & 5 & 1,9 & 26,1 & 44,7 \\
 \hline
 \end{tabular}
 }
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor (2026).}
+\par\footnotesize{DP: desvio padrão entre as páginas.}
 \par\footnotesize{Falhas: páginas com CER $\geq$ 50\% (laço de repetição, saída vazia ou texto ilegível).}
 \end{table}

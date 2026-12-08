@@ -14,9 +14,8 @@
 % no mesmo diretório deste main.tex (inclusive no Overleaf).
 %=====================================================================
 
-% noabntexcite: a classe carrega o abntex2cite em modo autor-data (alf);
-% aqui mantemos o sistema numérico já usado no texto (carregado abaixo).
-\documentclass[noabntexcite,oneside]{ufsc-thesis-rn46-2019}
+% A classe carrega o abntex2cite em modo autor-data (alf), como exige a ABNT.
+\documentclass[oneside]{ufsc-thesis-rn46-2019}
 
 %=====================================================================
 % PACOTES ESSENCIAIS
@@ -31,7 +30,6 @@
 \usepackage{placeins}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
-\usepackage[num,abnt-emphasize=bf,abnt-doi=doi,abnt-url-package=url]{abntex2cite}
 
 \newcommand{\attention}[1]{{\color{red}#1}}
 \newcommand{\propFileto}[1]{\textcolor{blue}{#1}}
@@ -140,18 +138,38 @@
 %---------------------------------------------------------------------
 \begin{agradecimentos}
 
-\topic{Agradecer aqui à família, a quem esteve por perto durante o curso e a quem mais fizer sentido.}
+À minha família, por todo o carinho, apoio e incentivo ao longo da minha vida e,
+especialmente, durante essa trajetória universitária. Agradeço a todos que, de alguma forma,
+estiveram ao meu lado e contribuíram para que eu chegasse até aqui.
 
-Ao Prof.\ Renato Fileto, pela orientação, pela paciência e pelas revisões que deram forma
-a este trabalho.
+Em especial, à minha mãe, Siomara Pereira, e ao meu avô, Alenir Pereira, por serem
+minha base e meu maior apoio. Não existem palavras suficientes para agradecer por tudo o que
+fizeram e continuam fazendo por mim. Obrigado pelo amor, pelo cuidado, pelos esforços, pela
+paciência e por acreditarem em mim mesmo nos momentos em que eu próprio duvidei. Vocês
+foram fundamentais em cada etapa dessa caminhada e são parte essencial desta conquista. Tudo
+isso também é de vocês.
 
-Ao Prof.\ Alckmar Luiz dos Santos e ao NUPILL, por abrirem o acervo, pela ajuda na escolha
-das obras e por todo o apoio com as passagens e grafias mais difíceis de ler.
+Ao Prof.\ Renato Fileto, por ter aceitado me orientar e embarcado comigo neste projeto,
+mesmo quando ainda havia muitas dúvidas sobre os caminhos que ele tomaria. Agradeço pela
+paciência, pela compreensão, pela disponibilidade e por todas as contribuições ao longo do
+desenvolvimento deste trabalho. Mais do que a orientação acadêmica, agradeço pela confiança
+que depositou em mim e no projeto, especialmente nos momentos em que eu mesmo já não tinha
+tanta certeza de que conseguiria levá-lo adiante. Obrigado por acreditar no trabalho, por me
+incentivar a continuar e por todo o apoio oferecido durante essa caminhada.
 
-\topic{Colegas, amigos, banca ou outras pessoas que ajudaram no caminho.}
+Ao Prof.\ Alckmar Luiz dos Santos e ao NUPILL, por abrirem as portas do acervo, pelo
+auxílio na escolha das obras e por todo o apoio na interpretação de passagens e grafias mais
+difíceis de ler. Agradeço pela atenção e pela contribuição fundamental para o desenvolvimento
+desta pesquisa.
+
+Aos meus amigos Arthur, Carlos Eduardo, José Victor, Gianluca, Gabriel Saul e
+Vinicius, que foram minha família durante os anos de universidade. Agradeço por estarem ao
+meu lado em tantos momentos, especialmente nos mais difíceis, por todo o apoio, pelas boas
+risadas, pela companhia e por tornarem essa caminhada mais leve.
 
 À Universidade Federal de Santa Catarina e aos professores do curso de Ciências da
-Computação, pela formação ao longo desses anos.
+Computação, pela formação, pelos conhecimentos compartilhados e pelas experiências que
+contribuíram para minha trajetória acadêmica e pessoal.
 
 \end{agradecimentos}
 
@@ -160,20 +178,25 @@ Computação, pela formação ao longo desses anos.
 %---------------------------------------------------------------------
 \begin{resumo}[Resumo]
 
-Este trabalho avalia ferramentas de reconhecimento óptico de caracteres (OCR) aplicadas a imagens de obras literárias impressas em português, dos séculos XVIII a XX, do acervo do NUPILL (Núcleo de Pesquisas em Informática, Literatura e Linguística da UFSC). 
+O desempenho de sistemas para reconhecimento óptico de caracteres (OCR) varia em função
+das características físicas dos documentos, da qualidade da digitalização e das particularidades
+linguísticas do texto. Documentos históricos podem apresentar degradação física, variações
+tipográficas dependentes da época, entintamento desigual, diacríticos e vocabulário arcaico.
+Selecionar e eventualmente adaptar ferramentas para OCR neste contexto é um desafio atualmente.
+Este trabalho avalia ferramentas do estado da arte para OCR em imagens de obras literárias impressas em português, dos séculos XVIII a XX, do acervo do NUPILL (Núcleo de Pesquisas em Informática, Literatura e Linguística da UFSC). 
 O objetivo é selecionar a ferramenta mais adequada à digitalização desse acervo.
-Para avaliar as ferramentas nesse contexto, foi construída uma regra ouro com 20 páginas de cinco obras, transcritas manualmente e classificadas em três níveis de dificuldade.
+Para avaliar as ferramentas nesse contexto, foi construída uma regra ouro com 20 páginas de cinco obras, transcritas com auxílio de um modelo de linguagem e revisadas manualmente, e classificadas em três níveis de dificuldade.
 Dez ferramentas foram comparadas: motores clássicos e baseados em
 redes neurais (Tesseract, EasyOCR, PaddleOCR, DocTR e a camada de texto do ABBYY
-FineReader presente nos PDFs), modelos de visão-linguagem executados localmente (GLM-OCR,
+FineReader), modelos de visão-linguagem executados localmente (GLM-OCR,
 Qwen2.5-VL 7B, Gemma~4 E4B e DeepSeek-OCR) e um serviço via API (LlamaParse). A comparação considerou as taxas de erro por caractere e por palavra (CER e WER), a
 robustez, a fidelidade às grafias antigas e o custo computacional e financeiro. Os modelos
 de visão-linguagem obtiveram os menores erros: o Qwen2.5-VL 7B alcançou CER médio de 1,6\%,
 e o GLM-OCR, CER mediano de 0,6\%. Parte desses modelos, porém, modernizou grafias antigas
-(até 26,8\% das formas, no Gemma~4), mesmo quando instruída explicitamente a não fazê-lo,
-ou entrou em laço de repetição em páginas isoladas. Observou-se também que, em parte das
-ferramentas, a qualidade da digitalização pesou mais no erro do que a idade da tipografia. Selecionou-se o Qwen2.5-VL 7B, que obteve o menor erro médio, sem
-nenhuma falha, e pode ser executado gratuitamente em GPU na nuvem; o GLM-OCR, mais fiel à
+(até 26,8\% das formas, no Gemma~4), mesmo quando instruído explicitamente a não fazê-lo,
+ou entrou em laço de repetição em páginas isoladas. Observou-se também que, para parte das
+ferramentas, a qualidade da digitalização pesou mais no erro do que a idade da tipografia. Assim, recomenda-se atualmente
+o Qwen2.5-VL 7B, que pode ser executado gratuitamente, mas requer GPU. O GLM-OCR, mais fiel à
 ortografia original e executável sem GPU, é indicado como alternativa. Como contribuição
 complementar, disponibilizam-se um pipeline de extração e um notebook que aplicam o modelo escolhido a livros inteiros.
 
@@ -189,11 +212,15 @@ Digitalização de acervos.
 %---------------------------------------------------------------------
 \begin{abstract}
 
-This work evaluates Optical Character Recognition (OCR) tools applied to Portuguese
+The performance of optical character recognition (OCR) systems varies depending on the physical
+characteristics of the documents, the quality of the digitization, and the linguistic particularities
+of the text. Historical documents may exhibit physical degradation, period-specific typographic
+variations, uneven inking, diacritics, and archaic vocabulary. Selecting and adapting OCR tools
+for this context remains a challenge today. This work evaluates Optical Character Recognition (OCR) tools applied to Portuguese
 literary works printed between the 18th and 20th centuries, from the collection of NUPILL
 (Núcleo de Pesquisas em Informática, Literatura e Linguística, UFSC), in order to select
 the most suitable one for digitizing this collection. A ground truth of 20 pages from five
-works was built, manually transcribed and classified into three difficulty
+works was built, transcribed with the help of a language model and manually reviewed, and classified into three difficulty
 levels. Ten tools were compared: classical and neural-network-based engines (Tesseract,
 EasyOCR, PaddleOCR, DocTR and the ABBYY FineReader text layer embedded in the PDFs),
 locally run vision-language models (GLM-OCR, Qwen2.5-VL 7B, Gemma~4 E4B and DeepSeek-OCR)
@@ -204,10 +231,10 @@ Qwen2.5-VL 7B reached a mean CER of 1.6\%, and GLM-OCR a median CER of 0.6\%. So
 models, however, modernized historical spellings (up to 26.8\% of the forms, in Gemma~4),
 even when explicitly instructed not to, or fell into repetition loops on isolated pages.
 For some of the tools, scan quality also proved more influential on error than the age of
-the typeface. Qwen2.5-VL 7B was selected, as it achieved the
-lowest mean error without any failure and can be run for free on a cloud GPU; GLM-OCR, more
-faithful to the original spelling and able to run without a GPU, is recommended as an
-alternative. As a complementary contribution, an extraction pipeline and a notebook that apply the selected
+the typeface. Thus, we currently recommend
+Qwen2.5-VL 7B, which can be run for free but requires a GPU. GLM-OCR, which is more
+faithful to the original spelling and runs without a GPU, is recommended as an
+alternative. As complementary contributions, an extraction pipeline and a notebook that apply the selected
 model to entire books are made available.
 
 \vspace{\baselineskip}
@@ -328,11 +355,12 @@ de que núcleos de pesquisa costumam dispor.
 \section{Objetivos Específicos}
 
 \begin{enumerate}
-    \item Efetuar uma revisão bibliográfica sobre técnicas e ferramentas de OCR que
-    possam ser aplicadas a textos históricos.
+    \item Entender o estado da arte sobre técnicas e ferramentas de OCR que possam ser
+    aplicadas a textos históricos através de pesquisas bibliográficas, busca e teste de
+    ferramentas.
 
-    \item Construir um conjunto de referência (regra ouro) por meio da transcrição de uma
-    amostra de páginas representativa do corpus, estratificada por dificuldade.
+    \item Construir um conjunto de referência com regra ouro de OCR para uma amostra de
+    páginas representativa do corpus do NUPILL, estratificada por dificuldade.
 
     \item Configurar e executar ferramentas de OCR de diferentes gerações tecnológicas sobre
     essa amostra, registrando o tempo de processamento e o uso de memória.
@@ -375,8 +403,8 @@ de OCR sobre obras literárias históricas impressas em português, um tipo de m
 explorado nos estudos anteriores, considerando não apenas a qualidade do reconhecimento,
 mas também a fidelidade às grafias antigas, a robustez e o custo de execução.
 
-Além disso, o trabalho contribui com uma regra ouro de 20 páginas transcritas e revisadas
-manualmente; com uma medida da tendência de cada modelo a modernizar grafias antigas,
+Além disso, o trabalho contribui com uma regra ouro de 20 páginas transcritas com auxílio de um modelo de linguagem e
+revisadas manualmente, disponível publicamente no repositório do trabalho; com uma medida da tendência de cada modelo a modernizar grafias antigas,
 fenômeno apontado pela literatura, mas ainda não quantificado para o português; com o
 código do benchmark, disponível em repositório público e organizado para que novos modelos
 possam ser avaliados da mesma forma; e com um pipeline de extração e um notebook que
@@ -466,10 +494,26 @@ etapas.
 
 \begin{figure}[htb]
     \centering
-    \includegraphics[width=\textwidth]{imagens/ocr-pipeline.jpg}
+    \begin{tikzpicture}[
+        etapa/.style={draw=black!60, rounded corners=2pt, align=center, text width=3.4cm,
+                      minimum height=2.45cm, font=\footnotesize, fill=black!4},
+        rotulo/.style={font=\scriptsize, text height=1.6ex, text depth=0.4ex},
+        seta/.style={-{Stealth[length=2mm]}, semithick, black!70}]
+      \node[etapa] (p1) {\textbf{1.~\mbox{Pré-processamento}}\\[3pt]{\scriptsize remoção de ruído,
+        binarização e correção de inclinação da imagem}};
+      \node[etapa, right=4mm of p1] (p2) {\textbf{2. Segmentação}\\[3pt]{\scriptsize divisão
+        da imagem em linhas, palavras e caracteres}};
+      \node[etapa, right=4mm of p2] (p3) {\textbf{3. Extração de características}\\[3pt]{\scriptsize
+        conversão de cada região em uma representação numérica}};
+      \node[etapa, right=4mm of p3, fill=black!12] (p4) {\textbf{4. Classificação}\\[3pt]{\scriptsize
+        comparação com padrões conhecidos e decisão do caractere}};
+      \foreach \a/\b in {p1/p2, p2/p3, p3/p4} \draw[seta] (\a) -- (\b);
+      \node[rotulo, above=1mm of p1] {imagem da página};
+      \node[rotulo, above=1mm of p4] {texto reconhecido};
+    \end{tikzpicture}
     \caption{Diagrama de blocos de um sistema de OCR.}
     \label{fig:ocr_pipeline}
-    \fonte{Adaptado de \cite{ocr_diagram}.}
+    \fonte{Elaborado pelo autor (2026), com base em \citeonline{ocr_diagram}.}
 \end{figure}
 
 \subsection{Papel do OCR em Projetos de Digitalização de Acervos}
@@ -530,7 +574,7 @@ VLM &
   Normaliza ortografia histórica implicitamente \\
 \hline
 \end{tabular}
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 \subsection{OCR Clássico}
@@ -582,11 +626,11 @@ de linguagem em uma estrutura encoder-decoder de ponta a ponta, pré-treinada em
 escala e refinada para tarefas específicas de reconhecimento. O TrOCR, principal
 representante dessa abordagem, superou sistemas baseados em CRNN em \textit{benchmarks}
 de texto impresso e manuscrito \cite{huang2021}. Como reconhece uma linha por vez, porém,
-depende de uma segmentação prévia, e a literatura revisada por Vesalainen et al.\
-\cite{vesalainen2025} aponta sua sensibilidade à qualidade dessa segmentação e a fontes
-não vistas no treinamento, limitação relevante para obras do século XVIII.
+depende de uma segmentação prévia, e a literatura revisada por \citeonline{vesalainen2025} aponta sua sensibilidade à qualidade dessa segmentação e a fontes
+não vistas no treinamento, limitação relevante para obras dos séculos XVIII e XIX.
 
 \subsection{Modelos de Visão-Linguagem (VLMs)}
+\label{sec:vlms}
 
 A geração mais recente de sistemas de reconhecimento de texto é composta por modelos de
 visão-linguagem (\textit{Vision-Language Models}, VLMs), que processam a imagem completa
@@ -598,7 +642,7 @@ imagens \cite{qwen2025vl}.
 
 Em documentos com \textit{layouts} complexos, múltiplas colunas e mistura de fontes, a
 ausência de uma etapa de segmentação elimina uma fonte recorrente de erros. Em textos
-ingleses do século XVIII, Vesalainen et al.\ \cite{vesalainen2025} observaram que um VLM
+ingleses do século XVIII, \citeonline{vesalainen2025} observaram que um VLM
 (Qwen2.5-VL 7B) obteve CER e WER menores que o TrOCR e foi mais robusto a imagens
 degradadas. Os mesmos autores identificaram, porém, uma limitação crítica: a tendência
 desses modelos a realizar normalização ortográfica implícita, modernizando grafias
@@ -625,10 +669,16 @@ do benchmark.
 O \href{https://github.com/tesseract-ocr/tesseract}{\textbf{Tesseract}}
 \cite{smith2007} é um motor OCR de código aberto, hoje mantido pela comunidade, licenciado sob
 Apache~2.0. Originalmente desenvolvido pela Hewlett-Packard nos anos 1980, é o único
-representante desta categoria que opera de forma genuinamente clássica na etapa de
+representante de código aberto desta categoria que opera de forma genuinamente clássica na etapa de
 segmentação: após extrair regiões de texto, utiliza uma rede LSTM interna apenas para o
 reconhecimento de linhas já segmentadas, sem detector neural de texto. Opera inteiramente
 em CPU, sem necessidade de GPU, e suporta mais de 100 idiomas incluindo o português.
+
+O \textbf{ABBYY FineReader} \cite{abbyy_finereader} é um software comercial de OCR, de
+licença proprietária, amplamente usado em bibliotecas. Os PDFs do acervo já contêm uma
+camada de texto gerada por ele, nas versões 11 e 12, no momento da digitalização; essa
+camada foi usada como referência de uma ferramenta comercial consolidada, como descrito na
+\autoref{sec:conjunto_avaliado}.
 
 \subsection{OCR Baseado em Aprendizado Profundo (CRNN)}
 
@@ -710,8 +760,8 @@ O \href{https://www.llamaindex.ai/llamaparse}{\textbf{LlamaParse}}
 \cite{llamaparse_pricing} é um serviço da LlamaIndex, acessado via API, que oferece modos
 de processamento com e sem modelos de linguagem. O custo por página varia conforme o modo: o modo básico
 (\texttt{parse\_page\_without\_llm}) extrai o texto sem modelo de linguagem e é o mais
-barato, enquanto os modos agênticos (\texttt{parse\_page\_with\_agent}), que empregam
-modelos de linguagem, custam de 10 a 45 vezes mais (\autoref{tab:ferramentas_fund}).
+barato, enquanto o modo agêntico (\texttt{parse\_page\_with\_agent}), que emprega
+modelos de linguagem, custa dez vezes mais (\autoref{tab:ferramentas_fund}).
 
 O \href{https://mistral.ai/news/mistral-ocr}{\textbf{Mistral OCR}} \cite{mistral2025}
 é um serviço da Mistral AI acessado via API e cobrado por página, com suporte a
@@ -719,12 +769,8 @@ documentos com \textit{layouts} complexos e fórmulas matemáticas.
 
 O \href{https://ai.google.dev/gemini-api/docs/models}{\textbf{Gemini~2.0~Flash}}
 \cite{gemini_pricing} é um modelo do Google acessado via API, cobrado por
-\textit{tokens} e com camada gratuita, descontinuado em junho de 2026.
-
-Além dessas ferramentas, uma solução comercial foi incluída como referência: o
-\textbf{ABBYY FineReader} \cite{abbyy_finereader}, software comercial de OCR amplamente
-usado em bibliotecas. Os PDFs do acervo já contêm uma camada de texto gerada por ele no
-momento da digitalização, como descrito na \autoref{sec:excluidos}.
+\textit{tokens} e com camada gratuita, descontinuado em 1º de junho de 2026
+\cite{gemini_deprecations}.
 
 \subsection{Quadro Comparativo das Ferramentas}
 
@@ -815,11 +861,11 @@ GLM-OCR (Ollama)$^{*}$
   10 créditos/página (US\$\,0,0125/pág.) \cite{llamaparse_pricing}.
   $^{c}$~Mistral OCR: US\$\,2,00/1.000 páginas (padrão) ou US\$\,1,00/1.000 páginas
   (Batch API) \cite{mistral2025}.
-  $^{d}$~Gemini 2.0 Flash: US\$\,0,10/milhão de tokens de entrada
-  \cite{gemini_pricing}; descontinuado em jun./2026.
+  $^{d}$~Gemini 2.0 Flash: US\$\,0,10/milhão de tokens de entrada, com camada gratuita
+  de cota limitada \cite{gemini_pricing}; descontinuado em jun./2026 \cite{gemini_deprecations}.
 } \\
 \end{tabular}
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 %---------------------------------------------------------------------
@@ -832,8 +878,8 @@ comparam a saída do sistema com um texto de referência produzido manualmente, 
 \textit{regra ouro} (\textit{ground truth}). As métricas mais consolidadas na literatura
 de OCR são o \textit{Word Error Rate} (WER) e o \textit{Character Error Rate} (CER), que
 quantificam, respectivamente, os erros no nível da palavra e do caractere
-\cite{neudecker2021}. Ambas derivam da distância de edição de Levenshtein
-\cite{levenshtein1966}, isto é, do menor número de substituições, deleções e inserções
+\cite{neudecker2021}. Ambas derivam da distância de edição proposta por
+\citeonline{levenshtein1966}, isto é, do menor número de substituições, deleções e inserções
 necessárias para transformar a saída do sistema no texto de referência. Esta seção
 apresenta essas métricas e sua complementaridade.
 
@@ -873,7 +919,8 @@ aplicada a caracteres:
 \text{CER} = \frac{S + D + I}{N} \times 100\%
 \]
 
-onde agora $N$ é o número total de caracteres na referência.
+onde $S$, $D$ e $I$ são, respectivamente, o número de caracteres substituídos, omitidos e
+inseridos, e $N$ é o número total de caracteres na referência.
 
 O CER é menos sensível à forma como o texto é dividido em palavras, o que o torna mais
 adequado para comparar sistemas em línguas e textos com fronteiras de palavras pouco
@@ -928,7 +975,7 @@ o processo de busca e seleção bibliográfica adotado. Em seguida, os trabalhos
 organizados em três eixos temáticos: a \autoref{sec:ocr_historico} discute pesquisas
 voltadas ao OCR em documentos históricos e degradados de forma geral, abordando técnicas
 de pré-processamento, arquiteturas de reconhecimento e os principais desafios do domínio.
-A \autoref{sec:ocr_portugues} focaliza especificamente o estado da arte em OCR para a
+A \autoref{sec:ocr_portugues} foca especificamente o estado da arte em OCR para a
 língua portuguesa, que ainda conta com poucos recursos e modelos dedicados.
 Por fim, a \autoref{sec:ocr_historico_pt} restringe o escopo à interseção entre OCR e
 documentos históricos escritos em português, situando o presente trabalho em relação às
@@ -964,17 +1011,22 @@ dado o ritmo acelerado de evolução de arquiteturas baseadas em Transformers e 
 de visão-linguagem aplicados a OCR. Buscas amplas iniciais, voltadas ao mapeamento geral do
 estado da arte em OCR, foram seguidas de buscas direcionadas a lacunas identificadas
 (como OCR aplicado especificamente ao português e a documentos históricos), e
-complementadas por \textit{snowballing} a partir das referências dos trabalhos mais
-relevantes encontrados, como Vesalainen et al.\ \cite{vesalainen2025}.
+complementadas por \textit{snowballing}, técnica que parte de trabalhos já selecionados e
+busca novos trabalhos nas referências que eles citam (\textit{backward}) e nos trabalhos que
+os citam (\textit{forward}) \cite{wohlin2014}, aplicada aos trabalhos mais relevantes
+encontrados, como \citeonline{vesalainen2025}.
 
 Foram excluídos trabalhos
 sem relação direta com OCR, ou digitalização de texto, bem como conteúdo puramente
 promocional ou de caráter comercial sem embasamento metodológico, este último mantido
 apenas como fonte factual para especificações técnicas de ferramentas (\autoref{sec:ferramentas}), e não
-como referência de embasamento teórico. Esse processo resultou nos seis trabalhos
-diretamente relacionados discutidos nas seções seguintes deste capítulo, sintetizados na
-\autoref{tab:trabalhos_relacionados}, complementados pelas referências de
-fundamentação teórica e técnica apresentadas no \autoref{cap:fundamentacao}.
+como referência de embasamento teórico. Por se tratar de uma revisão exploratória, conduzida ao longo do
+desenvolvimento do trabalho, não foi registrado o número total de resultados de cada
+busca nem de trabalhos descartados na triagem. Das fontes analisadas, foram mantidas
+48 referências: os seis trabalhos diretamente relacionados discutidos neste
+capítulo e sintetizados na \autoref{tab:trabalhos_relacionados}, 27 referências
+de fundamentação teórica e técnica e 15 documentações técnicas de ferramentas, usadas
+apenas como fonte de especificações.
 
 \section{OCR para Documentos Históricos e Degradados}
 \label{sec:ocr_historico}
@@ -1022,8 +1074,7 @@ cascata.
 
 Apesar do português ser uma das línguas com maior número de falantes no mundo, a
 pesquisa em OCR voltada especificamente a esse idioma é bem menos desenvolvida do que
-para o inglês ou outras línguas europeias com mais recursos computacionais. Santos
-et al.\ \cite{santos2023} afirmam que o OCR em português permanece
+para o inglês ou outras línguas europeias com mais recursos computacionais. \citeonline{santos2023} afirmam que o OCR em português permanece
 largamente inexplorado, mesmo considerando a expressiva base de falantes do idioma.
 
 Do ponto de vista técnico, o português apresenta características que aumentam a
@@ -1036,8 +1087,7 @@ distintas ou inexistentes no nível da palavra, como se observa nos resultados d
 trabalho (\autoref{sec:padroes_erro}).
 
 No contexto da pós-correção de OCR em português, há indícios de que modelos de linguagem
-de grande porte podem reduzir bastante as taxas de erro residual. Fritzen
-\cite{fritzen2025} avaliou a aplicação de LLMs como
+de grande porte podem reduzir bastante as taxas de erro residual. \citeonline{fritzen2025} avaliou a aplicação de LLMs como
 Gemma~3 para correção pós-OCR no ESTER-Pt, demonstrando que tais modelos conseguem
 reduzir o CER do estado da arte em português de 5,12 para 1,69, uma melhoria de
 aproximadamente 67\%. O resultado mostra o potencial dos modelos de linguagem para o
@@ -1057,7 +1107,7 @@ adequada.
 Há poucos trabalhos sobre OCR em documentos históricos escritos em português, mas as
 contribuições recentes, apresentadas a seguir, permitem situar o presente trabalho.
 
-Rosa et al.\ \cite{rosa2025} conduziram um estudo de caso envolvendo as ferramentas
+\citeonline{rosa2025} conduziram um estudo de caso envolvendo as ferramentas
 Google Vision, Docsumo e Transkribus aplicadas à transcrição de manuscritos históricos
 brasileiros dos séculos XVIII e XIX, escritos em língua portuguesa. Os resultados
 demonstraram que, embora essas ferramentas apresentem desempenho satisfatório em
@@ -1068,7 +1118,7 @@ linguísticas decorrentes da evolução da língua ao longo do tempo. O estudo c
 essas ferramentas ainda precisam evoluir para lidar com as especificidades da escrita
 manual histórica em português.
 
-No âmbito dos manuscritos históricos portugueses, Aguilar e Jolivet \cite{aguilar2024}
+No âmbito dos manuscritos históricos portugueses, \citeonline{paixao2026}
 apresentaram um experimento de transcrição automática de manuscritos da Inquisição
 portuguesa do século XVI utilizando duas ferramentas de HTR (\textit{Handwritten Text
 Recognition}): o \href{https://www.transkribus.org}{Transkribus}, desenvolvido pela
@@ -1120,32 +1170,32 @@ históricos.}
 \textbf{Métricas} &
 \textbf{Contribuição} \\
 \hline
-Vesalainen et al.\ \cite{vesalainen2025} &
+\citeonline{vesalainen2025} &
   Impresso histórico & Inglês &
   TrOCR, Qwen2.5-VL & CER, WER &
   Padrões de erro e normalização ortográfica implícita por VLMs \\
 \hline
-Santos et al.\ \cite{santos2023} &
+\citeonline{santos2023} &
   Impresso moderno & Português &
   Conjunto de avaliação ESTER-Pt & CER &
   Benchmark de OCR para o português \\
 \hline
-Fritzen \cite{fritzen2025} &
+\citeonline{fritzen2025} &
   Impresso moderno & Português &
   Gemma~3 (pós-OCR) & CER &
   CER reduzido de 5,12 para 1,69 via LLM \\
 \hline
-Rosa et al.\ \cite{rosa2025} &
+\citeonline{rosa2025} &
   Manuscrito histórico & Português &
   Google Vision, Docsumo, Transkribus & Qualitativa &
   Manuscritos brasileiros sécs.\ XVIII--XIX \\
 \hline
-Aguilar e Jolivet \cite{aguilar2024} &
+\citeonline{paixao2026} &
   Manuscrito histórico & Português &
   Transkribus, Lapelinc & CER &
   HTR inquisitorial; expertise paleográfica \\
 \hline
-Baudry \cite{baudry2023} &
+\citeonline{baudry2023} &
   Manuscrito histórico & Português &
   Transkribus & Qualitativa &
   6.000 docs.\ inquisitoriais; treino iterativo \\
@@ -1158,12 +1208,12 @@ Baudry \cite{baudry2023} &
 \hline
 \end{tabular}
 }
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 A tabela mostra duas lacunas que o presente trabalho procura cobrir. Primeiro,
 os estudos em língua portuguesa concentram-se em manuscritos históricos
-\cite{rosa2025,aguilar2024,baudry2023} ou em texto impresso contemporâneo
+\cite{rosa2025,paixao2026,baudry2023} ou em texto impresso contemporâneo
 \cite{santos2023,fritzen2025}, sem avaliar obras literárias \textit{impressas}
 de períodos anteriores ao século XX. Segundo, nenhum trabalho revisado combina, em um
 único benchmark para o português histórico, ferramentas de diferentes gerações
@@ -1210,7 +1260,7 @@ para o reconhecimento automático de texto. Três critérios principais orientar
 
 \begin{enumerate}
     \item \textbf{Variação tipográfica}: presença de tipos serifados modernos, itálicos
-    densos e tipografia do século XVIII com caracteres arcaicos, de modo a expor os
+    densos e tipografia dos séculos XVIII e XIX com caracteres arcaicos, de modo a expor os
     modelos a diferentes estilos gráficos.
 
     \item \textbf{Grau de degradação física}: desde páginas com baixo ruído e bordas
@@ -1235,18 +1285,18 @@ Com base nesses critérios, foram selecionadas cinco obras do acervo NUPILL, des
 \textbf{Obra} & \textbf{Autor} & \textbf{Ano} & \textbf{Págs.} & \textbf{Tipografia} \\
 \hline \hline
 \textit{Heloíza}
-  & J. Mariano de Oliveira & c.\ 1910 & 144  & Séc.\ XX, serifada \\ \hline
+  & J. Mariano de Oliveira & 1940     & 144  & Séc.\ XX, serifada \\ \hline
 \textit{Culto à Mulher} (vol.\,1)
-  & J. Mariano de Oliveira & c.\ 1920 & 254  & Séc.\ XX, itálica \\ \hline
+  & J. Mariano de Oliveira & 1934     & 254  & Séc.\ XX, itálica \\ \hline
 \textit{Culto à Mulher} (vol.\,2)
   & J. Mariano de Oliveira & 1934     & 219  & Séc.\ XX, monoespaçada \\ \hline
 \textit{A Amante Militar}
-  & Anônimo                & c.\ 1790 & 110  & Séc.\ XVIII, arcaica \\ \hline
+  & Anônimo                & 1816     & 110  & Séc.\ XIX, arcaica \\ \hline
 \textit{O Feliz Independente}
-  & Pe.\ T.\ de Melo       & c.\ 1779 & 1043 & Séc.\ XVIII, arcaica \\
+  & P.\ Theodoro de Almeida & 1779  & 1043 & Séc.\ XVIII, arcaica \\
 \hline \hline
 \end{tabular}
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 \section{Classificação de Dificuldade}
@@ -1260,7 +1310,7 @@ tipográfica, grau de degradação física e complexidade ortográfica.
 \subsection{Páginas Fáceis}
 
 Páginas classificadas como fáceis apresentam tipografia serifada regular, com espaçamento
-uniforme entre palavras e linhas, característica de impressões do início do século XX. A
+uniforme entre palavras e linhas, característica de impressões do século XX. A
 degradação física é mínima: eventuais manchas ou ruídos restringem-se às bordas da
 página, sem afetar o corpo do texto. A ortografia, embora reflita grafias em desuso (como
 \textit{caza}, \textit{pozitivista} e \textit{si} no lugar de \textit{se}), não apresenta
@@ -1276,7 +1326,7 @@ As páginas de \textit{Heloíza} são representativas dessa classe. A
     \caption{Exemplo de página fácil: \textit{Heloíza}, p.\ 40. Tipografia serifada,
     baixa degradação.}
     \label{fig:pagina_facil}
-    \fonte{NUPILL/UFSC.}
+    \fonte{Acervo do NUPILL/UFSC. \textit{Heloíza}, de J. Mariano de \citeonline[p.~40]{oliveira1910heloiza}.}
 \end{figure}
 
 \subsection{Páginas de Dificuldade Média}
@@ -1292,7 +1342,8 @@ encontradas em páginas de baixa dificuldade, a diversidade tipográfica introdu
 ambiguidades adicionais, dificultando o desempenho dos modelos de OCR.
 
 Os volumes de \textit{Culto à Mulher} são representativos dessa classe. A
-\autoref{fig:pagina_media} ilustra um exemplo.
+\autoref{fig:pagina_media} ilustra um exemplo, com uma página da mesma obra que não
+integra a amostra.
 
 \begin{figure}[htb]
     \centering
@@ -1300,14 +1351,14 @@ Os volumes de \textit{Culto à Mulher} são representativos dessa classe. A
     \caption{Exemplo de página de dificuldade média: \textit{Culto à Mulher} vol.\,1,
     p.\ 55. Prosa densa, ruído nas bordas.}
     \label{fig:pagina_media}
-    \fonte{NUPILL/UFSC.}
+    \fonte{Acervo do NUPILL/UFSC. \textit{Culto à Mulher}, v.~1, de J. Mariano de \citeonline[p.~55]{oliveira1920culto}.}
 \end{figure}
 
 \subsection{Páginas Difíceis}
 
 Páginas classificadas como difíceis apresentam uma combinação de fatores que tornam o
 reconhecimento óptico de caracteres bem mais difícil. O principal deles é a
-tipografia compacta típica do século XVIII, marcada pela fusão de caracteres, ausência de
+tipografia compacta típica das obras dos séculos XVIII e XIX, marcada pela fusão de caracteres, ausência de
 espaçamento padronizado e pouca distinção visual entre determinados glifos. Soma-se a
 isso o elevado nível de degradação física dos documentos, incluindo manchas sobre o corpo
 do texto, bordas escurecidas e redução do contraste, fatores que comprometem diretamente
@@ -1317,15 +1368,16 @@ adicionais aos modelos de OCR, geralmente treinados com base em textos contempor
 padrões ortográficos modernos.
 
 As páginas de \textit{A Amante Militar} são representativas dessa classe. A
-\autoref{fig:pagina_dificil} ilustra um exemplo.
+\autoref{fig:pagina_dificil} ilustra um exemplo, com uma página da mesma obra que não
+integra a amostra.
 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.55\textwidth]{imagens/amante_p050.jpg}
     \caption{Exemplo de página difícil: \textit{A Amante Militar}, p.\ 50. Tipografia
-    séc.\ XVIII, degradação severa.}
+    séc.\ XIX, arcaica, degradação severa.}
     \label{fig:pagina_dificil}
-    \fonte{NUPILL/UFSC.}
+    \fonte{Acervo do NUPILL/UFSC. \textit{A Amante Militar}, de autor anônimo (\citeyear{amante1790}, p.~50).}
 \end{figure}
 
 \section{Seleção das Páginas}
@@ -1364,7 +1416,7 @@ que, na prática, a qualidade da digitalização pesou mais no erro do que a tip
 \textit{Culto à Mulher} v.\,2 & 100 & Médio   & Prosa curta, mancha sobre o texto \\
 \textit{Culto à Mulher} v.\,2 & 170 & Médio   & Prosa densa com título de seção \\
 \hline
-\textit{A Amante Militar}     & 8   & Difícil & Texto denso, tipografia séc.\ XVIII \\
+\textit{A Amante Militar}     & 8   & Difícil & Texto denso, tipografia séc.\ XIX \\
 \textit{A Amante Militar}     & 35  & Difícil & Caracteres fundidos, ruído moderado \\
 \textit{A Amante Militar}     & 65  & Difícil & Texto contínuo, degradação média \\
 \textit{A Amante Militar}     & 95  & Difícil & Prosa densa, alta compactação \\
@@ -1373,22 +1425,25 @@ que, na prática, a qualidade da digitalização pesou mais no erro do que a tip
 \textit{O Feliz Independente} & 800 & Difícil & Texto compacto, degradação nas bordas \\
 \hline
 \end{tabular}
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 \section{Processo de Transcrição}
 \label{sec:transcricao}
 
-As 20 páginas foram transcritas manualmente pelo autor, a partir da leitura direta das
-imagens ampliadas e sem acesso às saídas dos modelos avaliados. A transcrição seguiu os
-critérios abaixo:
+A transcrição das 20 páginas foi conduzida pelo autor, com o auxílio do modelo de
+linguagem Claude Opus 5.5 (Anthropic) na transcrição preliminar de parte delas. Nesses
+casos, o modelo gerou um rascunho a partir da imagem, que foi revisado e corrigido pelo
+autor linha a linha, contra a imagem ampliada. O Claude Opus 5.5 não faz parte das
+ferramentas avaliadas, e a transcrição foi feita sem acesso às saídas dos modelos
+avaliados. A transcrição seguiu os critérios abaixo:
 
 \begin{itemize}
     \item \textbf{Fidelidade ortográfica}: grafias antigas, acentuação da época, uso de
     maiúsculas e erros tipográficos do original foram mantidos (\textit{cazamento},
     \textit{hum}, \textit{querito}). Nenhuma normalização ortográfica foi aplicada.
 
-    \item \textbf{\textit{S} longo}: o \textit{s} longo das obras do século XVIII foi
+    \item \textbf{\textit{S} longo}: o \textit{s} longo das obras dos séculos XVIII e XIX foi
     transcrito como \textit{s}. Trata-se de uma variante tipográfica da mesma letra, e não
     de uma grafia distinta.
 
@@ -1419,6 +1474,18 @@ de transcrição.
 
 O resultado é um conjunto de 20 arquivos de texto plano, um por página, que constitui a
 regra ouro utilizada para o cálculo de CER e WER em todos os experimentos deste trabalho.
+
+Como parte das páginas partiu de um rascunho gerado por um modelo de linguagem, a revisão
+deu atenção especial aos erros típicos desses modelos, em particular a modernização de
+grafias antigas (\autoref{sec:vlms}), para que nenhuma forma modernizada permanecesse na
+regra ouro.
+
+A regra ouro está disponível publicamente no repositório do
+trabalho\footnote{\url{https://github.com/Ewaldouhlmann/tcc-ocr-bu-ufsc}}, na pasta
+\texttt{data/corpus/regra\_ouro/}, com um arquivo de texto por página e um manifesto que
+registra a obra, a página e a classe de dificuldade de cada uma (\autoref{tab:repositorio}).
+Assim, outros trabalhos podem reutilizá-la para avaliar novos modelos sobre a mesma
+amostra. As imagens das páginas não estão no repositório.
 
 %=====================================================================
 % CAPÍTULO 5: METODOLOGIA EXPERIMENTAL
@@ -1458,7 +1525,7 @@ de um pipeline de extração, é uma contribuição complementar e está descrit
     \caption{Etapas do trabalho. O escopo principal termina na seleção do modelo; o
     pipeline de extração é uma contribuição complementar.}
     \label{fig:metodologia_geral}
-    \fonte{Elaborado pelo autor.}
+    \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 As ferramentas candidatas foram escolhidas de modo a cobrir as quatro gerações
@@ -1494,7 +1561,7 @@ configuração utilizada.
 Equipamento          & Notebook HP 250 G8 \\
 Processador          & Intel Core i3-1115G4 (11ª geração), 2 núcleos / 4 \textit{threads},
                        até 4,1~GHz \\
-Memória RAM          & 7,5~GiB utilizáveis, com 2~GiB de \textit{swap} \\
+Memória RAM          & 7,5~GB utilizáveis, com 2~GB de \textit{swap} \\
 GPU                  & Intel UHD Graphics integrada, sem suporte a CUDA \\
 Armazenamento        & SSD NVMe de 256~GB \\
 Sistema operacional  & Ubuntu 22.04.5 LTS (kernel Linux 6.8) \\
@@ -1505,7 +1572,7 @@ Motor Tesseract      & 4.1.1, com dados de idioma \texttt{por} e \texttt{eng} \\
 Ollama               & 0.32.15 \\
 \hline
 \end{tabular}
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 Como o equipamento não possui GPU compatível com CUDA, toda a inferência local foi
@@ -1575,13 +1642,13 @@ Qwen2.5-VL 3B & Hardware & Encerrado por falta de memória em CPU nas páginas d
 Qwen3-VL 2B & Implementação & Devolveu transcrição vazia após esgotar a janela de
   contexto & GLM-OCR \\
 LlamaParse \textit{Agentic} & Custo & Dez vezes o custo do modo básico & -- \\
-Gemini & Acesso à API & Versão 2.0 Flash descontinuada; cota gratuita da versão atual
+Gemini & Acesso à API & Versão 2.0 Flash descontinuada; cota gratuita do 3.8 Flash
   esgotada na primeira página & -- \\
 Mistral OCR & Acesso à API & Limite de requisições atingido já na primeira chamada & -- \\
 \hline
 \end{tabular}
 }
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 \subsection{Requisito de Hardware}
@@ -1614,7 +1681,7 @@ página~50 de \textit{O Feliz Independente}, a maior da amostra, o servidor do O
 encerrado pelo sistema operacional por falta de memória, como registrado no \textit{log} do
 \textit{kernel}. Como a variante não concluiu a amostra no equipamento local, foi
 substituída pela de 7 bilhões de parâmetros, executada na nuvem, que é também a avaliada
-por Vesalainen et al.\ \cite{vesalainen2025}.
+por \citeonline{vesalainen2025}.
 
 \subsection{Disponibilidade}
 
@@ -1645,21 +1712,26 @@ mantido.
 
 \subsection{Acesso à API}
 
-O Gemini~2.0~Flash, previsto originalmente, foi descontinuado pelo Google em junho de 2026
-\cite{gemini_pricing}, e a versão 2.5 Flash não está disponível para contas novas. A versão
-disponível para a conta utilizada, o Gemini~3.8~Flash, chegou a transcrever uma página de
+O Gemini~2.0~Flash, previsto originalmente, foi descontinuado pelo Google em 1º de junho de 2026,
+e a versão 2.5 Flash deixou de estar disponível para seleção no Google AI Studio
+\cite{gemini_deprecations}. A versão disponível para a conta utilizada, o
+Gemini~3.8~Flash \cite{gemini_models}, chegou a transcrever uma página de
 teste, mas a cota gratuita se esgotou em seguida. O Mistral OCR recusou as requisições por
 limite de uso já na primeira chamada. Nos dois casos, a avaliação dependeria de contratar
 planos pagos, o que contraria o objetivo de uma solução sem custos recorrentes.
 
 \subsection{Conjunto Avaliado}
+\label{sec:conjunto_avaliado}
 
 Após as exclusões e substituições, o conjunto avaliado ficou com dez ferramentas,
 listadas na \autoref{tab:modelos_avaliados}. Além dos modelos descritos acima, foi
 incluído como referência o ABBYY FineReader \cite{abbyy_finereader}, software comercial de OCR. Os PDFs
 do acervo já contêm uma camada de texto gerada por ele (versões 11 e 12) no momento da
 digitalização. Esse texto foi extraído das mesmas páginas e incluído na comparação como
-referência de uma ferramenta comercial consolidada, sem custo adicional.
+referência de uma ferramenta comercial consolidada, sem custo adicional. Para as demais
+ferramentas, essa camada de texto foi descartada: cada página foi convertida em imagem PNG
+(\autoref{sec:preparacao_paginas}), de modo que nenhum modelo teve acesso ao texto do
+ABBYY.
 
 \begin{table}[htb]
 \centering
@@ -1687,7 +1759,7 @@ LlamaParse & Serviço via API & Servidores do provedor & modo básico \\
 \hline
 \end{tabular}
 }
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor (2026).}
 
 \end{table}
 
@@ -1763,7 +1835,7 @@ LlamaIndex, e cada página foi enviada como um arquivo individual.
 
 \subsection{Mistral OCR e Gemini}
 
-Os adaptadores do Mistral OCR (biblioteca \texttt{mistralai}) e do Gemini (biblioteca
+Os adaptadores do Mistral OCR (biblioteca \texttt{mistralai}) e do Gemini~3.8~Flash (biblioteca
 \texttt{google-generativeai}) foram implementados e autenticados por chave de API, enviando
 a imagem da página com o mesmo \textit{prompt} dos demais VLMs. Os dois modelos, porém,
 foram excluídos por limites de acesso às APIs, conforme a \autoref{sec:excluidos}.
@@ -1774,6 +1846,7 @@ foram excluídos por limites de acesso às APIs, conforme a \autoref{sec:excluid
 %---------------------------------------------------------------------
 
 \subsection{Preparação das Páginas}
+\label{sec:preparacao_paginas}
 
 As 20 páginas da amostra (\autoref{tab:paginas_corpus}) foram convertidas para PNG na
 resolução original de cada digitalização, com a biblioteca \texttt{pdf2image}. Os PDFs do
@@ -1786,7 +1859,8 @@ acrescentar detalhe, e aumentaria o custo de processamento dos VLMs, cujo númer
 \textit{tokens} de entrada cresce com o número de pixels.
 
 Nenhum pré-processamento, como binarização, correção de inclinação ou remoção de ruído, foi
-aplicado às imagens. Todas as ferramentas receberam as mesmas páginas e foram usadas na
+aplicado às imagens. Todas as ferramentas receberam as mesmas páginas, como imagem, sem a camada de texto dos
+PDFs, e foram usadas na
 configuração padrão, como um usuário do acervo as aplicaria sem ajustes específicos para
 cada obra. O ganho que o pré-processamento pode trazer, discutido na
 \autoref{sec:ocr_historico}, fica como trabalho futuro.
@@ -1803,7 +1877,7 @@ Os modelos compartilham uma interface comum, definida pela classe abstrata
 texto reconhecido. Abaixo dela, três classes intermediárias agrupam os modelos por
 categoria: \texttt{ClassicalOCR}, \texttt{TransformerOCR} e \texttt{VLMOCR}, esta última
 responsável pelo \textit{prompt} padronizado usado por todos os modelos de
-visão-linguagem. Um dicionário (\texttt{MODEL\_REGISTRY}) associa o nome curto de cada
+visão-linguagem (\autoref{ap:prompt}). Um dicionário (\texttt{MODEL\_REGISTRY}) associa o nome curto de cada
 modelo à sua classe, o que permite escolher os modelos a executar por linha de comando e
 acrescentar novos modelos sem alterar o restante do código.
 
@@ -1850,8 +1924,8 @@ normalização, que remove diferenças de formatação sem relação com o recon
     negrito, tabelas);
     \item junção das palavras hifenizadas no fim da linha;
     \item unificação das variantes tipográficas de aspas, travessões e reticências;
-    \item remoção do espaço antes de sinais de pontuação, frequente na composição do
-    século XVIII;
+    \item remoção do espaço antes de sinais de pontuação, frequente na composição dos
+    séculos XVIII e XIX;
     \item colapso de espaços, tabulações e quebras de linha em um único espaço.
 \end{itemize}
 
@@ -1952,7 +2026,7 @@ figuras e tabelas deste capítulo são geradas pelo notebook
 Seis modelos foram executados no equipamento descrito na \autoref{tab:ambiente}, sobre as
 20 páginas da regra ouro (\autoref{cap:regra_ouro}). A \autoref{tab:extracao_resumo}
 resume, para cada um, o tempo mediano, mínimo e máximo por página, o pico de memória RAM e
-o tempo estimado para processar as 1.770 páginas das cinco obras completas.
+a projeção (tempo estimado) para processar as 1.770 páginas das cinco obras completas do corpus.
 
 \input{tabelas/extracao_resumo}
 
@@ -1970,7 +2044,7 @@ fila do serviço, e não reflete custo computacional local.
     \caption{Tempo de processamento de cada página, por modelo, no equipamento sem GPU.
     Cada ponto é uma página; o traço vertical marca a mediana.}
     \label{fig:real_tempo}
-    \fonte{Elaborado pelo autor.}
+    \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 Projetados para as 1.770 páginas, esses tempos resultam em menos de uma
@@ -1984,7 +2058,7 @@ de cada resolução pelo número de páginas do corpus digitalizadas nela.
     \caption{Tempo médio por página nas digitalizações de cerca de 150~ppi (círculo
     vazado) e de 300~ppi (círculo cheio), no equipamento sem GPU.}
     \label{fig:real_resolucao}
-    \fonte{Elaborado pelo autor.}
+    \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 A resolução da digitalização afeta os modelos de forma desigual
@@ -1994,9 +2068,9 @@ mais lento nas de 300~ppi. No GLM-OCR, o efeito é maior: as páginas de 300~ppi
 vezes mais tempo, já que mais pixels geram mais \textit{tokens} de imagem a processar.
 
 
-O pico de memória ficou abaixo de 4~GB em todos os modelos (\autoref{fig:real_ram}): o
-EasyOCR chegou a 3,8~GB, o GLM-OCR a 3,0~GB e o DocTR a 2,7~GB, enquanto o Tesseract não
-passou de 200~MB. Como o sistema operacional e o ambiente de desenvolvimento ocupam cerca de
+Nenhum modelo ultrapassou 4~GB de memória no pico (\autoref{fig:real_ram}): o maior valor
+foi o do EasyOCR, 3,8~GB, seguido do GLM-OCR, com 3,0~GB, e do DocTR, com 2,7~GB, enquanto o
+Tesseract não passou de 200~MB. Como o sistema operacional e o ambiente de desenvolvimento ocupam cerca de
 2~GB dos 7,5~GB do equipamento, todos couberam com folga. Para o LlamaParse, o valor
 corresponde apenas ao cliente local.
 
@@ -2006,7 +2080,7 @@ corresponde apenas ao cliente local.
     \caption{Pico de memória RAM de cada modelo no equipamento sem GPU, considerando todas
     as páginas.}
     \label{fig:real_ram}
-    \fonte{Elaborado pelo autor.}
+    \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 \subsection{GPU na Nuvem}
@@ -2027,7 +2101,7 @@ retomando a partir das páginas já salvas.
 
 A \autoref{tab:avaliacao_resumo} apresenta o CER e o WER de cada modelo, calculados
 após a normalização descrita na \autoref{sec:protocolo_avaliacao}. Além das médias, a
-tabela traz o CER mediano e o número de falhas, isto é, de páginas com CER igual ou
+tabela traz o desvio padrão (DP) entre as páginas, o CER mediano e o número de falhas, isto é, de páginas com CER igual ou
 superior a 50\%, nas quais o texto produzido é inutilizável.
 
 \input{tabelas/avaliacao_resumo}
@@ -2035,8 +2109,11 @@ superior a 50\%, nas quais o texto produzido é inutilizável.
 Os VLMs locais obtiveram os menores erros. O Qwen2.5-VL 7B teve CER médio de 1,6\% e WER
 de 5,5\%, sem nenhuma falha, seguido do Gemma~4 E4B, com 2,2\% e 8,8\%. O GLM-OCR tem CER
 médio de 5,6\%, mas CER mediano de 0,6\%, o menor entre todos os modelos. A diferença
-entre as duas medidas vem de uma única página, em que o modelo entrou em laço de repetição;
-sem ela, o GLM-OCR fica com CER de 0,6\% e WER de 3,3\%. O DeepSeek-OCR também tem CER
+entre as duas medidas vem de uma única página, em que o modelo entrou em laço de repetição:
+depois de transcrever a página corretamente, gerou de novo o mesmo trecho logo em seguida.
+Como o texto repetido entra no cálculo como inserções, o número de erros se aproxima do
+número de caracteres da referência, e o CER da página chega a 100\%. Sem essa página, o
+GLM-OCR fica com CER de 0,6\% e WER de 3,3\%. O DeepSeek-OCR também tem CER
 mediano baixo, de 2,1\%, mas falhou em cinco páginas, o que eleva sua média para 26,5\%.
 
 Entre as demais ferramentas, o LlamaParse ficou com CER de 5,9\% e WER de 13,3\%, e o DocTR,
@@ -2045,6 +2122,17 @@ outros três motores clássicos, entre 14,9\% (EasyOCR) e 20,3\% (PaddleOCR). Ne
 o WER chega a quase metade das palavras, 46,0\% no Tesseract e 46,3\% no EasyOCR: os erros se
 espalham por muitas palavras, e basta um caractere errado para invalidar a palavra inteira
 (\autoref{sec:metricas}).
+
+O desvio padrão mostra quanto o erro varia de uma página para outra. No Qwen2.5-VL 7B e no
+Gemma~4 E4B, o DP do CER ficou abaixo de dois pontos percentuais (0,9 e 1,6), ou seja, o
+desempenho foi estável em toda a amostra. Nos modelos com falhas, o DP do CER supera a
+própria média: 22,3 pontos no GLM-OCR, 43,5 no DeepSeek-OCR e 18,2 no ABBYY FineReader.
+Nesses casos, poucas páginas concentram o erro, e o CER mediano descreve melhor a página
+típica do que a média. O mesmo ocorre no LlamaParse, sem falhas, cujo DP de 10,2 pontos
+vem quase todo de uma página, a 130 de \textit{Heloíza}, com CER de 46\%; sem ela, o DP cai
+para 3,9 pontos. Nos motores clássicos, o DP variou de 5,9 (EasyOCR) a 18,5 pontos
+(PaddleOCR). Com 20 páginas, diferenças entre médias menores que esses desvios, como a do
+Qwen2.5-VL 7B para o Gemma~4 E4B, não devem ser tomadas como conclusivas.
 
 A \autoref{fig:cer_paginas} mostra o CER de cada página e evidencia que as falhas são
 isoladas: nos VLMs, quase todas as páginas ficam perto da mediana; nos motores clássicos,
@@ -2069,7 +2157,7 @@ em poucas páginas. As falhas foram de três tipos:
     \caption{CER de cada página, por modelo, ordenados pelo CER médio. O formato do
     marcador indica a classe de dificuldade, e o traço vertical, a mediana do modelo.}
     \label{fig:cer_paginas}
-    \fonte{Elaborado pelo autor.}
+    \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 \subsection{Desempenho por Obra e Dificuldade}
@@ -2077,7 +2165,7 @@ em poucas páginas. As falhas foram de três tipos:
 
 A classificação de dificuldade do \autoref{cap:regra_ouro} não se refletiu no erro como esperado
 (\autoref{fig:dificuldade}). Em metade dos modelos, as páginas classificadas como
-difíceis, do século XVIII, tiveram CER menor que as de dificuldade média: 11,5\% contra
+difíceis, dos séculos XVIII e XIX, tiveram CER menor que as de dificuldade média: 11,5\% contra
 24,3\% no Tesseract, 11,7\% contra 24,9\% no PaddleOCR e 2,9\% contra 4,9\% no LlamaParse.
 No Qwen2.5-VL 7B e no Gemma~4 E4B, a diferença entre as três classes ficou abaixo de dois
 pontos percentuais. Somente no ABBYY (22,7\%) e no DeepSeek-OCR, que teve três de
@@ -2091,7 +2179,7 @@ Mulher}.
     \includegraphics[width=0.85\textwidth]{imagens/resultados_dificuldade.jpg}
     \caption{CER médio de cada modelo por classe de dificuldade.}
     \label{fig:dificuldade}
-    \fonte{Elaborado pelo autor.}
+    \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 \begin{figure}[htb]
@@ -2100,11 +2188,11 @@ Mulher}.
     \caption{CER de cada modelo (linhas) em cada página (colunas), agrupadas por obra. Os
     valores a partir de 10\% estão escritos na célula; a escala de cor satura em 50\%.}
     \label{fig:heatmap}
-    \fonte{Elaborado pelo autor.}
+    \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 A \autoref{fig:heatmap}, com o CER de cada página, ajuda a explicar o resultado. As obras
-do século XVIII foram digitalizadas com \textit{scanner} a 300~ppi, com fundo uniforme e
+dos séculos XVIII e XIX foram digitalizadas com \textit{scanner} a 300~ppi, com fundo uniforme e
 bom contraste; já \textit{Heloíza} e os volumes de \textit{Culto à Mulher} foram
 fotografados com celular a cerca de 150~ppi, com sombras, curvatura e manchas. A
 página~130 de \textit{Heloíza}, fotografada com forte curvatura, elevou o erro de quase
@@ -2133,7 +2221,7 @@ longo foi bem menos frequente (9 casos no GLM-OCR e 12 no Qwen2.5-VL 7B), com ex
 Gemma~4 E4B, com 60.
 
 Os VLMs, por outro lado, concentraram a modernização de grafias, como antecipado por
-Vesalainen et al.\ \cite{vesalainen2025} (\autoref{fig:fidelidade}). O Gemma~4 E4B
+\citeonline{vesalainen2025} (\autoref{fig:fidelidade}). O Gemma~4 E4B
 modernizou 26,8\% das palavras com grafia antiga (\textit{ezistencia} $\to$
 \textit{existência}, \textit{espozo} $\to$ \textit{esposo}, \textit{rezignação} $\to$
 \textit{resignação}, \textit{cazamento} $\to$ \textit{casamento}), e o Qwen2.5-VL 7B,
@@ -2151,7 +2239,7 @@ detectar em uma revisão, ao contrário de um laço de repetição ou de uma pá
     preservou (barra cheia) e que modernizou (barra hachurada). O restante corresponde a
     outros erros de reconhecimento.}
     \label{fig:fidelidade}
-    \fonte{Elaborado pelo autor.}
+    \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 A maior preservação das grafias antigas foi a do LlamaParse
@@ -2179,7 +2267,7 @@ provedor, com custo por página e envio das imagens a terceiros.
     pico de memória RAM no equipamento sem GPU (direita). Marcadores vazados indicam
     modelos executados em GPU na nuvem, cujo tempo foi medido em outro hardware.}
     \label{fig:cer_custo}
-    \fonte{Elaborado pelo autor.}
+    \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 %---------------------------------------------------------------------
@@ -2230,7 +2318,7 @@ Tempo projetado para o corpus & cerca de 4~dias & cerca de 19~h \\
 \hline
 \end{tabular}
 }
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 Com base nessa comparação, foi selecionado o \textbf{Qwen2.5-VL 7B}. Três razões
@@ -2250,8 +2338,7 @@ sustentam a escolha:
     corpus completo leva cerca de 19~horas, contra cerca de 4~dias do GLM-OCR em CPU.
 \end{enumerate}
 
-Além disso, por ser a mesma variante avaliada por Vesalainen et al.\
-\cite{vesalainen2025}, os resultados deste trabalho podem ser comparados diretamente com
+Além disso, por ser a mesma variante avaliada por \citeonline{vesalainen2025}, os resultados deste trabalho podem ser comparados diretamente com
 os daquele estudo.
 
 O custo da escolha é a fidelidade ortográfica: o Qwen2.5-VL 7B modernizou 12,3\% das
@@ -2262,12 +2349,12 @@ como \textit{mãi}, o que permite uma revisão dirigida a esses padrões. O GLM-
 como alternativa quando não houver GPU disponível ou quando a fidelidade diplomática for a
 prioridade, como na preparação de edições críticas, desde que acompanhado da detecção e do
 reprocessamento de laços de repetição. O resultado confirma a expectativa formada a partir
-da literatura: o Qwen2.5-VL, apontado por Vesalainen et al.\ \cite{vesalainen2025}, obteve
+da literatura: o Qwen2.5-VL, apontado por \citeonline{vesalainen2025}, obteve
 o menor erro médio, e a tendência à modernização relatada pelos autores também se
 confirmou no português.
 
 A escolha tem limitações. Com 20 páginas, uma única falha não permite estimar com precisão
-a frequência de laços de repetição no corpus completo; a regra ouro foi transcrita por uma única pessoa; e as regras de identificação de grafias antigas são uma aproximação.
+a frequência de laços de repetição no corpus completo; a regra ouro foi transcrita por uma única pessoa, com auxílio de um modelo de linguagem em parte das páginas; e as regras de identificação de grafias antigas são uma aproximação.
 Essas e outras limitações do estudo estão reunidas na \autoref{sec:limitacoes}.
 
 %=====================================================================
@@ -2277,8 +2364,7 @@ Essas e outras limitações do estudo estão reunidas na \autoref{sec:limitacoes
 \label{cap:conclusao}
 
 Este trabalho avaliou ferramentas de reconhecimento óptico de caracteres aplicadas a
-obras literárias impressas em português entre os séculos XVIII e XX, do acervo do NUPILL,
-com o objetivo de selecionar a mais adequada à digitalização desse acervo. Os objetivos
+obras literárias impressas em português entre os séculos XVIII e XX, presentes no acervo do NUPILL, com o objetivo de selecionar a mais adequada à digitalização desse acervo. Os objetivos
 específicos foram cumpridos: a revisão bibliográfica (Capítulos~\ref{cap:fundamentacao}
 e~\ref{cap:relacionados}) orientou a escolha de ferramentas candidatas de quatro gerações tecnológicas, das quais três foram avaliadas; a regra ouro, com
 20 páginas de cinco obras estratificadas por dificuldade, foi construída e revisada
@@ -2289,8 +2375,8 @@ considerou CER, WER, robustez, fidelidade às grafias antigas e custo
 identificados (\autoref{sec:padroes_erro}); e um modelo foi selecionado segundo os
 critérios da \autoref{sec:criterios} (\autoref{sec:selecao}).
 
-A primeira conclusão é que, nesse tipo de material, os modelos de visão-linguagem superam
-com folga os motores de OCR clássicos e baseados em redes neurais. Desconsideradas as
+A primeira conclusão é que, nesse tipo de material, os modelos de visão-linguagem
+(VLMs) superam com folga os motores de OCR clássicos e os modelos convencionais baseados em redes neurais. Desconsideradas as
 páginas em que falharam, os VLMs avaliados ficaram com CER médio entre 0,6\% e 2,2\%,
 enquanto os motores clássicos de código aberto ficaram entre 8,7\% e 18,2\%. O texto gerado
 pelo ABBYY FineReader, já presente nos PDFs do acervo, teve CER de 12,8\%, cerca de oito
@@ -2308,24 +2394,25 @@ faz parte do objeto de estudo, a robustez e a fidelidade ortográfica precisam s
 ao lado das taxas de erro.
 
 A terceira conclusão, e a mais relevante para a digitalização de obras históricas, é que
-a instrução explícita de preservar a grafia original não impediu a modernização. O
-Qwen2.5-VL 7B e o Gemma~4 E4B, modelos de uso geral, receberam um \textit{prompt} que pedia
+a instrução explícita de preservar a grafia original não impediu a modernização da mesma pelos
+modelos generativos. O
+Qwen2.5-VL 7B e o Gemma~4 E4B, modelos de linguagem de uso geral, receberam um \textit{prompt} que pedia
 a transcrição fiel, com a ortografia, a acentuação e a pontuação originais, mesmo que
 arcaicas, e que dizia explicitamente ``Não modernize grafias históricas''
-(\autoref{ap:prompt}). Ainda assim, modernizaram 12,3\% e 26,8\% das palavras
-com grafia antiga, como \textit{espozo} $\to$ \textit{esposo} e \textit{mãi} $\to$
+(\autoref{ap:prompt}). Ainda assim, esses modelos modernizaram 12,3\% e 26,8\% das palavras
+com grafia antiga, tais como \textit{espozo} $\to$ \textit{esposo} e \textit{mãi} $\to$
 \textit{mãe}. O GLM-OCR e o DeepSeek-OCR, especializados em OCR e que receberam apenas as
 instruções fixas de tarefa previstas por seus desenvolvedores, modernizaram 3,2\% e 5,7\%.
 Como os modelos diferem em arquitetura e em dados de treinamento, essa comparação não isola
-o efeito do \textit{prompt}. Ela mostra, porém, que a normalização ortográfica relatada por
-Vesalainen et al.\ \cite{vesalainen2025} em inglês também ocorre em português e não é
+o efeito do \textit{prompt}. Porém, mostra que a normalização ortográfica relatada por
+\citeonline{vesalainen2025} em inglês também ocorre em português e não é
 contida por uma instrução no \textit{prompt}. A fidelidade diplomática de uma transcrição
 feita por VLM precisa, portanto, ser verificada na saída, e não presumida a partir da
 instrução dada ao modelo.
 
 A quarta conclusão, mais limitada, é que a idade da tipografia não determinou sozinha a
-dificuldade das páginas. No Tesseract, no PaddleOCR e no LlamaParse, as obras do século
-XVIII, digitalizadas com \textit{scanner} a 300~ppi, tiveram erro menor que as do século
+dificuldade das páginas. No Tesseract, no PaddleOCR e no LlamaParse, as obras dos séculos
+XVIII e XIX, digitalizadas com \textit{scanner} a 300~ppi, tiveram erro menor que as do século
 XX, fotografadas com celular a cerca de 150~ppi, e a página com maior erro de quase todos
 os motores clássicos foi uma fotografia com forte curvatura de uma obra classificada como
 fácil (\autoref{sec:dificuldade}). Como, neste corpus, a época da obra e a forma de
@@ -2340,11 +2427,11 @@ disponível gratuitamente no Google Colab. O GLM-OCR permanece como alternativa 
 houver GPU disponível ou quando a fidelidade diplomática for prioritária, desde que
 acompanhado da detecção de laços de repetição. Ambos podem ser executados sem custo
 financeiro, o que torna a extração de texto de acervos como o do NUPILL viável com os
-recursos de que núcleos de pesquisa costumam dispor. O pipeline de extração e o notebook
+recursos de que núcleos de pesquisa costumam dispor em nosso país. O pipeline de extração e o notebook
 do \autoref{ap:pipeline} permitem aplicar o modelo escolhido a obras completas.
 
 Esses resultados devem ser lidos à luz das limitações apresentadas a seguir. A diferença
-entre as famílias de modelos, porém, é grande o bastante para orientar a escolha de
+de desempenho entre as famílias de modelos, porém, é grande o bastante para orientar a escolha de
 ferramentas em projetos semelhantes.
 
 \section{Limitações}
@@ -2361,8 +2448,11 @@ ferramentas em projetos semelhantes.
     efeito da tipografia não pode ser separado do efeito da qualidade da imagem.
 
     \item \textbf{Regra ouro}: foi transcrita por uma única pessoa, com apoio do NUPILL nas
-    passagens incertas, sem uma segunda transcrição independente que permita medir a
-    concordância entre transcritores.
+    passagens incertas e de um modelo de linguagem (Claude Opus 5.5) na transcrição
+    preliminar de parte das páginas, sem uma segunda transcrição independente que permita
+    medir a concordância entre transcritores. A revisão de um rascunho pode induzir viés de
+    ancoragem: erros do rascunho que passem despercebidos tendem a favorecer modelos que
+    cometem os mesmos erros.
 
     \item \textbf{Medida de fidelidade}: as regras que identificam grafias antigas são uma
     aproximação e só consideram as palavras que o alinhamento conseguiu parear.
@@ -2373,6 +2463,8 @@ ferramentas em projetos semelhantes.
 
     \item \textbf{Comparação de custo}: os tempos dos VLMs executados na nuvem foram
     medidos em outro hardware e não são diretamente comparáveis aos do equipamento local.
+    \item \textbf{Revisão bibliográfica}: foi exploratória, sem protocolo sistemático nem
+        registro das etapas de triagem.
 \end{itemize}
 
 \section{Trabalhos Futuros}
@@ -2409,9 +2501,10 @@ ferramentas em projetos semelhantes.
 
 %=====================================================================
 % REFERÊNCIAS BIBLIOGRÁFICAS
-% Ordenadas por ordem de primeira aparição no texto (ABNT NBR 6023)
+% Sistema autor-data (ABNT NBR 10520): ordem alfabética (ABNT NBR 6023)
 %=====================================================================
-\bibliographystyle{abntex2-num}  % numérico, compatível com o abntex2cite [num] do preâmbulo
+\citeoption{abnt-etal-italico}  % "et al." em itálico
+\bibliographystyle{abntex2-alf}  % autor-data (abntex2-alf.bst desta pasta)
 \bibliography{referencias}
 
 %=====================================================================
@@ -2445,7 +2538,7 @@ uma página são registradas sem interromper o livro.
     \end{tikzpicture}
     \caption{Etapas do pipeline de extração.}
     \label{fig:pipeline_extracao}
-    \fonte{Elaborado pelo autor.}
+    \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 Para cada livro, o pipeline gera um arquivo de texto por página, um arquivo com o livro
@@ -2467,7 +2560,7 @@ quanto aos laços de repetição e à modernização de grafias descritos no
 \chapter{Prompt dos Modelos de Visão-Linguagem}
 \label{ap:prompt}
 
-O \textit{prompt} abaixo foi enviado, junto com a imagem de cada página, ao Qwen2.5-VL 7B e ao Gemma~4 E4B, e também ao Gemini e ao Mistral OCR nos testes
+O \textit{prompt} abaixo foi enviado, junto com a imagem de cada página, ao Qwen2.5-VL 7B e ao Gemma~4 E4B, e também ao Gemini~3.8~Flash e ao Mistral OCR nos testes
 de configuração (\autoref{sec:excluidos}). Ele é definido na classe \texttt{VLMOCR}
 (\texttt{src/ocr/base\_ocr.py}) do repositório do trabalho.
 
@@ -2499,7 +2592,7 @@ repositório público:
 \url{https://github.com/Ewaldouhlmann/tcc-ocr-bu-ufsc}
 \end{center}
 
-O repositório está organizado como descrito no \autoref{tab:repositorio}. As
+O repositório está organizado como descrito na \autoref{tab:repositorio}. As
 instruções de instalação e de execução estão no arquivo \texttt{README.md}, na raiz do
 repositório.
 
@@ -2536,7 +2629,7 @@ repositório.
 \hline
 \end{tabular}
 }
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 \end{apendicesenv}
